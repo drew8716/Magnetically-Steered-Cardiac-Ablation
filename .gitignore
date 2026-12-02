@@ -1,0 +1,13 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*$py.class
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,45 @@
+==========================================================================
+
+Milestone 1 - the navigation field
+  [ ok ] 1. field at the centre of a loop equals mu0 I / 2a
+  [ ok ] 2. field along the axis matches Eq. (5.34)
+  [ ok ] 3. on the axis, Bx and By vanish by symmetry
+  [ ok ] 4. the coil pair gives 79.6 mT at the centre
+  [ ok ] 5. the field is flat to about 0.05 % over +-50 mm
+  [ ok ] 6. more segments means less error
+
+Milestone 2 - force and torque on the tip
+  [ ok ] 1. the tip magnet has a moment of 13 mA*m^2
+  [ ok ] 2. the equivalent loop has the same moment as the slug
+  [ ok ] 3. a closed loop in a uniform field feels no net force (Eq. 5.11)
+  [ ok ] 4. the torque integral agrees with m x B (Eq. 5.20)
+  [ ok ] 5. no torque when the magnet already points along B
+  [ ok ] 6. a 60 degree command reaches about 30 degrees
+
+Milestone 3 - what the field costs
+  [ ok ] 1. 50 m of 2 cm copper is 6.9e-4 ohm (Exercise 4-14)
+  [ ok ] 2. 1 A at 1 m gives 2e-7 N/m (Eq. 5.41)
+  [ ok ] 3. coil dissipation is about 1.45 kW
+  [ ok ] 4. doubling the current quadruples the heat
+  [ ok ] 5. the coils pull together with about 690 N
+  [ ok ] 6. force follows I^2, and the temperature rise is reported
+
+Milestone 4 - current in tissue
+  [ ok ] 1. the harmonic mean is right
+  [ ok ] 2. with one conductivity, Z approaches the closed form
+  [ ok ] 3. with the sphere on the interface, Z approaches the closed form
+  [ ok ] 4. the power splits as sigma_myo : sigma_blood
+  [ ok ] 5. tangential E carries across the interface (Section 4-8)
+  [ ok ] 6. halving the cell size halves the error
+  [ ok ] 7. pushing the tip into tissue raises the impedance
+
+Milestone 5 - the whole chain
+  [ ok ] 1. the whole chain runs and returns sensible numbers
+  [ ok ] 2. more field means a smaller aiming error
+  [ ok ] 3. deeper contact makes a bigger lesion
+  [ ok ] 4. at the steepest command, more field buys more lesion
+
+--------------------------------------------------------------------------
+  29 of 29 checks pass   |   0 not written yet   |   0 written but wrong
+  All checks pass.  Run the milestone scripts and write the report.
+==========================================================================

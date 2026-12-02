@@ -1,0 +1,124 @@
+===== scripts/m0_warmup.py =====
+the wire was cut into 200 pieces, each described by 3 numbers (x, y, z)
+
+  r (mm)   |B| computed (uT)   mu0 I/2pi r (uT)   difference
+      20          99.977           100.000         -0.02 %
+      50          39.950            40.000         -0.12 %
+     100          19.901            20.000         -0.50 %
+     200           9.806            10.000         -1.94 %
+
+The field points along +y at a point on the +x axis, as the right-hand
+rule says: B at r = 20 mm is (+0.00e+00, +1.00e-04, +0.00e+00) T
+  figure -> /mnt/data/_audit/pkg/EM_Project_CardiacAblation/figures/m0_warmup.png
+
+TODO 1.  Change N_SEG at the top of this file from 200 to 4 and run it again.
+         The wire is now a crude 4-piece zig-zag.  How big does the error get?
+         Put it back to 200 afterwards.
+
+TODO 2.  Change LENGTH from 2.0 to 0.2 m and run again.  The closed form is for
+         an INFINITE wire, so the computed field should now fall short of it.
+         At which radius does the disagreement pass 10 %?
+
+TODO 3.  Open emlab/warmup.py and find step 4 of wire_field.  Swap the two
+         arguments of np.cross so it reads np.cross(R, seg_vec[None, :, :]).
+         Run again: every sign flips, because A x B = -(B x A).  Put it back.
+         This is the single most common bug in Milestone 1.
+
+
+===== scripts/m1_navigation_field.py =====
+coil: a = 350 mm, d = 350 mm, N = 155, I = 200 A  ->  NI = 31000 A-turns
+centre field      : 79.642 mT   closed form 79.641 mT   error 0.001 %
+segment convergence at z = 100 mm on the axis of one loop:
+     24 segments   error   1.24424 %
+     48 segments   error   0.30912 %
+     96 segments   error   0.07716 %
+    192 segments   error   0.01928 %
+    384 segments   error   0.00482 %
+    768 segments   error   0.00121 %
+worst-case on-axis error vs. closed form (±120 mm, 600 segments): 0.00168 % at |z| = 120 mm
+uniformity +-50 mm: 0.0469 %  (single coil 2.98 %)
+uniformity in the +-50 mm cube: 0.249 %
+  figure -> /mnt/data/_audit/pkg/EM_Project_CardiacAblation/figures/m1_navigation_field.png
+
+===== scripts/m2_steering.py =====
+tip magnet: r = 1.0 mm, L = 4.0 mm, m = 13.00 mA.m^2
+shaft stiffness k = 1.00 mN.m/rad
+net force in a uniform field : 2.814e-16 N  (must be ~0)
+torque, loop integral        : -0.4961 mN.m
+torque, m x B                : -0.4961 mN.m  (agree to 0.01 parts in 10^3)
+m|B| at the baseline field   : 1.03 mN.m
+
+commanded -> achieved (deg):
+     40 mT :  30 ->  10.1   60 ->  19.4   75 ->  23.4
+     80 mT :  30 ->  15.2   60 ->  29.9   75 ->  36.8
+    160 mT :  30 ->  20.2   60 ->  40.3   75 ->  50.1
+  figure -> /mnt/data/_audit/pkg/EM_Project_CardiacAblation/figures/m2_steering.png
+
+===== scripts/m3_coil_budget.py =====
+conductor length per coil : 340.9 m
+resistance per coil       : 36.28 mohm
+dissipation per coil      : 1.451 kW   (both coils 2.90 kW)
+current density           : 1.23 A/mm^2
+force between the coils   : 690.3 N (attractive)
+lumped free-convection dT : 260 K  -> cannot run uncooled
+Ulaby 4-14 check          : 6.86e-4 ohm
+ampere definition check   : 2.00e-07 N/m
+  figure -> /mnt/data/_audit/pkg/EM_Project_CardiacAblation/figures/m3_coil_budget.png
+
+===== scripts/m4_tissue.py =====
+closed form, sphere on the interface : 60.97 ohm
+grid refinement (staircase error is first order):
+    6 cells/radius  h = 0.3333 mm   Z =  70.21 ohm   error 15.16 %
+   12 cells/radius  h = 0.1667 mm   Z =  65.63 ohm   error  7.66 %
+   24 cells/radius  h = 0.0833 mm   Z =  63.21 ohm   error  3.68 %
+   Richardson extrapolation -> residual error about 0.30 %
+   power split at hemisphere contact: 43.5 % to myocardium (sigma ratio 43.5 %)
+
+impedance 61 -> 71 ohm,  tissue share 21 -> 74 %,  lesion 232 -> 581 mm^3
+  figure -> /mnt/data/_audit/pkg/EM_Project_CardiacAblation/figures/m4_tissue.png
+
+===== scripts/m5_system.py =====
+
+B = 40 mT
+  cmd(deg)  error(deg)  depth(mm)   Z(ohm)   tissue(%)   lesion(mm^3)
+      15        9.9       1.61       64.3      38.6         368.7
+      30       19.9       1.44       63.9      36.6         353.7
+      45       30.1       1.17       63.8      33.4         327.6
+      60       40.6       0.78       62.5      29.0         296.8
+      75       51.6       0.27       61.5      23.8         257.0
+  lesion 369 -> 257 mm^3 across the sweep (worst case 257)
+
+B = 80 mT
+  cmd(deg)  error(deg)  depth(mm)   Z(ohm)   tissue(%)   lesion(mm^3)
+      15        7.4       1.63       64.1      38.8         371.2
+      30       14.8       1.54       63.9      38.1         366.3
+      45       22.3       1.39       63.8      36.2         350.5
+      60       30.1       1.17       63.8      33.4         327.6
+      75       38.2       0.88       62.6      30.4         310.5
+  lesion 371 -> 311 mm^3 across the sweep (worst case 311)
+
+B = 100 mT
+  cmd(deg)  error(deg)  depth(mm)   Z(ohm)   tissue(%)   lesion(mm^3)
+      15        6.5       1.64       64.1      38.8         371.2
+      30       13.1       1.56       64.2      38.3         365.5
+      45       19.8       1.44       63.9      36.6         353.7
+      60       26.6       1.27       63.6      34.6         341.8
+      75       33.7       1.05       62.9      32.2         323.5
+  lesion 371 -> 324 mm^3 across the sweep (worst case 324)
+
+B = 160 mT
+  cmd(deg)  error(deg)  depth(mm)   Z(ohm)   tissue(%)   lesion(mm^3)
+      15        4.9       1.65       64.3      39.1         371.2
+      30        9.8       1.61       64.3      38.6         368.7
+      45       14.7       1.54       64.0      38.1         365.3
+      60       19.7       1.44       63.9      36.6         353.7
+      75       24.9       1.32       63.6      35.1         343.1
+  lesion 371 -> 343 mm^3 across the sweep (worst case 343)
+
+What the field costs at each level (per coil):
+     40 mT  ->  I = 100.5 A   P =  0.37 kW   F =    174 N
+     80 mT  ->  I = 200.9 A   P =  1.46 kW   F =    697 N
+    100 mT  ->  I = 251.1 A   P =  2.29 kW   F =   1088 N
+    160 mT  ->  I = 401.8 A   P =  5.86 kW   F =   2786 N
+  figure -> /mnt/data/_audit/pkg/EM_Project_CardiacAblation/figures/m5_system.png
+
